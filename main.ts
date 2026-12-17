@@ -12,7 +12,7 @@ function encode(s) {
   for (let i = 0, n = s.length; i < n; i++) {
     const c = s.charCodeAt(i);
     if (c === 34 || c === 44 || c === 10 || c === 13) {
-      return '"' + s.replace(/"/g, '""') + '"';
+      return s.indexOf('"') < 0 ? '"' + s + '"' : '"' + s.replace(/"/g, '""') + '"';
     }
   }
   return s;
